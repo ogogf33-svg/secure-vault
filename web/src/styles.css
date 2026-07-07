@@ -1,0 +1,15 @@
+body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin: 0; padding: 0; }
+.app { display: flex; height: 100vh; }
+.login { margin: auto; width: 320px; }
+.login input { width: 100%; padding: 8px; margin-bottom: 8px; }
+.login button { padding: 8px 12px; }
+.chat { display: flex; width: 100%; }
+.sidebar { width: 260px; padding: 12px; background: #f6f6f6; border-right: 1px solid #ddd; }
+.main { flex: 1; display: flex; flex-direction: column; }
+.messages { flex: 1; padding: 12px; overflow: auto; }
+.msg { padding: 8px; margin-bottom: 6px; border-radius: 6px; background: #fff; box-shadow: 0 0 0 1px #eee; }
+.msg.me { background: #dcf8c6; align-self: flex-end; }
+.composer { display: flex; padding: 8px; border-top: 1px solid #ddd; }
+.composer input { flex: 1; padding: 8px; }
+.composer button { padding: 8px 12px; }
+.muted { color: #666; font-size: 12px; }
