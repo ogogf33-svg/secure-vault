@@ -1,0 +1,18 @@
+# Traefik example dynamic configuration
+
+http:
+  routers:
+    synapse:
+      rule: "Host(`matrix.YOUR_DOMAIN`)"
+      service: synapse
+      entryPoints:
+        - websecure
+      tls:
+        certResolver: le
+
+  services:
+    synapse:
+      loadBalancer:
+        servers:
+          - url: "http://synapse:8008"
+
