@@ -1,43 +1,22 @@
 # Secure Vault — Privacy-first Messaging (AGPL-3.0)
 
-Dies ist ein Privacy-fokussiertes Messaging‑Projekt (privacy-first messenger) basierend auf Open Standards. Ziel: sichere, selbst‑hostbare Kommunikation mit Ende‑zu‑Ende‑Verschlüsselung (E2EE), Push‑Notifications und minimaler Datensammlung.
+Updated decisions (chosen defaults):
+- Protocol & stack: Matrix (Synapse) + Element/Matrix-js-sdk frontend
+- Identity: username/email by default; phone optional
+- Authentication: WebAuthn (passkeys) recommended; password fallback optional
+- Push: encrypted push payloads; push-manager forwards opaque blobs to FCM/APNs
+- License: AGPL-3.0-or-later
 
-Wichtig: Dieses Repo ist unter AGPL‑3.0‑or‑later lizenziert. Server‑seitige Änderungen müssen offengelegt werden, wenn der Dienst betrieben wird.
+What I changed/added in the feature branch:
+- privacy docs, contribution guidelines, issue template
+- architecture docs and a purge script for user data
+- improved push manager: registers tokens + accepts encrypted payloads (no decryption server-side)
+- WebAuthn client helper stub in web/
 
-Hauptkomponenten (Skeleton)
-- Matrix Homeserver (Synapse) via Docker Compose
-- Webclient (Element/Matrix-js-sdk) minimal starter
-- Push Manager (Node.js stub) zur Registrierung von Push‑Tokens und Weiterleitung an FCM/APNs
-- Deployment‑Hinweise (Traefik/Let’s Encrypt)
-- Datenschutz‑ und Backup‑Scripts
+Next steps for you (required before production):
+1. Set secrets in GitHub or your host: POSTGRES_PASSWORD, SYNAPSE registration secret, FCM/APNS creds, LETSENCRYPT_EMAIL.
+2. Follow Synapse docs to generate config/signing keys and create admin account.
+3. Implement provider forwarding in server/push/index.js with your FCM/APNs keys (not committed).
+4. Test with two clients (Element Web + another client) for E2EE and push flows.
 
-Privacy‑Principles
-- Keine Sammlung unnötiger Metadaten
-- E2EE (Olm/Megolm) für Nachrichten: Schlüssel verbleiben beim Nutzer
-- Keine Telemetrie, keine Analytics‑Tracker in default setup
-
-Schnellstart (lokal, Development)
-1. Kopiere .env.example → .env und fülle Werte (keine Secrets in Repo): PASSWORDS, DATABASE_URL, etc.
-2. Starten (nur lokal, Test‑Setup):
-   docker compose up --build
-3. Webclient unter http://localhost:8080 (Traefik/nginx) erreichbar (Development kann Ports direkt nutzen)
-
-Wichtige Next Steps nach Merge
-- Setze GitHub/Host‑Secrets: DB_PASSWORD, SYNAPSE_SECRET, FCM_SERVER_KEY, APNS_CERT (nicht im Repo!)
-- Richte DNS und TLS (Let’s Encrypt) in infra/traefik.yml
-- Erstelle Mail‑Domain/Accounts falls nötig (für Invite/Password Reset)
-- Teste E2EE‑Flows mit zwei Clients
-
-Organisation des Repos
-- docker-compose.yml — orchestriert synapse, postgres, redis, traefik
-- web/ — minimal web client starter
-- server/push/ — Node.js push manager (registrieren/notify endpoints)
-- infra/ — Traefik configs, TLS notes
-- scripts/ — init/backup/restore scripts
-
-Contributing
-Wenn du beitragen willst, öffne PRs gegen feature‑branches. Für produktive Deploys: sichere Secrets in GitHub/Host, richte Monitoring und Backups.
-
-Kontakt
-Projekt-Owner: ogogf33-svg (Ben Weisz)
-
+I will not merge into main without your explicit confirmation. Review branch: feature/reinit-messaging
