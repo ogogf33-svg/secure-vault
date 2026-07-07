@@ -1,22 +1,14 @@
-# Secure Vault — Privacy-first Messaging (AGPL-3.0)
+# Expanded README notes
 
-Updated decisions (chosen defaults):
-- Protocol & stack: Matrix (Synapse) + Element/Matrix-js-sdk frontend
-- Identity: username/email by default; phone optional
-- Authentication: WebAuthn (passkeys) recommended; password fallback optional
-- Push: encrypted push payloads; push-manager forwards opaque blobs to FCM/APNs
-- License: AGPL-3.0-or-later
+Added components and next-step instructions for encrypted push, WebAuthn verification, and encrypted backups.
 
-What I changed/added in the feature branch:
-- privacy docs, contribution guidelines, issue template
-- architecture docs and a purge script for user data
-- improved push manager: registers tokens + accepts encrypted payloads (no decryption server-side)
-- WebAuthn client helper stub in web/
+Key next steps (technical)
+- Provide provider credentials as environment variables (FCM_SERVICE_ACCOUNT_JSON, APNS_KEY/KEY_PATH, APNS_KEY_ID, APNS_TEAM_ID)
+- Start push manager: cd server/push && npm ci && npm start
+- Start backup receiver: cd server/backup && npm ci && npm start
+- Implement full WebAuthn verification using a library like @simplewebauthn/server for proper attestation and signature checks.
+- Integrate client push flow: generate push keypair on client, register publicKey + token, encrypt push payloads before sending to /notify.
 
-Next steps for you (required before production):
-1. Set secrets in GitHub or your host: POSTGRES_PASSWORD, SYNAPSE registration secret, FCM/APNS creds, LETSENCRYPT_EMAIL.
-2. Follow Synapse docs to generate config/signing keys and create admin account.
-3. Implement provider forwarding in server/push/index.js with your FCM/APNs keys (not committed).
-4. Test with two clients (Element Web + another client) for E2EE and push flows.
-
-I will not merge into main without your explicit confirmation. Review branch: feature/reinit-messaging
+Security reminders
+- Do NOT store service account JSON or private keys in repository. Use GitHub Secrets or host environment files with proper permissions.
+- Test with staging infra before production.
